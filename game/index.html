@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SALVAGE RUN — neon arcade</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="game" width="1280" height="720"></canvas>
+
+  <!-- HUD: score on top, wave top-left, lives top-right -->
+  <div id="hud" class="hidden">
+    <div id="hud-wave"><span class="hud-label">WAVE</span><span id="wave-num">1</span></div>
+    <div id="hud-score">
+      <span class="hud-label">SCORE</span>
+      <span id="score-num">0</span>
+      <span id="combo-num" class="hidden">COMBO x2</span>
+    </div>
+    <div id="hud-lives"><span class="hud-label">LIVES</span><span id="lives-icons"></span></div>
+    <div id="hud-shield" class="hidden">SHIELD</div>
+  </div>
+
+  <!-- Title screen -->
+  <div id="title-screen" class="overlay">
+    <h1 class="game-title">SALVAGE<span>RUN</span></h1>
+    <p class="tagline">Pilot the skiff. Strip the drones. Chain the salvage.</p>
+    <div class="howto">
+      <p><b>WASD / arrows</b> — thrust &nbsp;·&nbsp; <b>Mouse</b> — aim &nbsp;·&nbsp; <b>Click / Space</b> — fire</p>
+      <p>Graze a drone for a <b class="near">NEAR-MISS bonus</b> — grab salvage fast to raise your <b class="combo">COMBO</b>.</p>
+      <p>Blast every drone to clear the wave. Three hulls. No second chances.</p>
+    </div>
+    <button id="start-btn" type="button">LAUNCH&nbsp;&nbsp;▶</button>
+    <p class="keys-hint">P pause &nbsp;·&nbsp; M mute &nbsp;·&nbsp; R restart</p>
+  </div>
+
+  <!-- Wave banner -->
+  <div id="wave-banner" class="hidden"><span id="wave-banner-text">WAVE 1</span></div>
+
+  <!-- Pause screen -->
+  <div id="pause-screen" class="overlay hidden">
+    <h2>PAUSED</h2>
+    <p>Press <b>P</b> or click to resume</p>
+    <button id="resume-btn" type="button">RESUME</button>
+  </div>
+
+  <!-- Game over screen -->
+  <div id="gameover-screen" class="overlay hidden">
+    <h2 class="gameover-title">GAME OVER</h2>
+    <p class="final-line">FINAL SCORE</p>
+    <p id="final-score">0</p>
+    <p id="final-stats"></p>
+    <p id="best-line"></p>
+    <button id="again-btn" type="button">FLY AGAIN&nbsp;&nbsp;(R)</button>
+  </div>
+</div>
+<script type="module" src="main.js"></script>
+</body>
+</html>
