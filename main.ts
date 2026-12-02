@@ -4,7 +4,7 @@
 // directory and writes /output/dossier.json with buildDossier from the kit's
 // vendor/makefun-game.ts library. Outside the grader, MAKEFUN_OUTPUT_DIR
 // stands in for /output. Node 22, standard library only, no network.
-import { cpSync, existsSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildDossier } from './vendor/makefun-game.ts';
@@ -29,6 +29,18 @@ function copyTree(sourceDir: string, targetDir: string): void {
   cpSync(sourceDir, targetDir, { recursive: true, dereference: false });
 }
 
+// Empty the output directory without removing the directory itself. In the
+// grader /output is a mount point the program cannot delete, so removing it
+// fails with EACCES and the whole run exits 1. Deleting only the entries
+// inside is enough to keep a stale file from leaking in, and the mkdirSync
+// afterwards is a harmless no-op when the directory already exists.
+function clearOutputDir(dir: string): void {
+  mkdirSync(dir, { recursive: true });
+  for (const name of readdirSync(dir)) {
+    rmSync(join(dir, name), { recursive: true, force: true });
+  }
+}
+
 function main(): void {
   const gameDir = join(REPO_ROOT, 'game');
   const shotsDir = join(REPO_ROOT, 'screenshots');
@@ -36,8 +48,7 @@ function main(): void {
   if (!existsSync(shotsDir)) throw new Error('screenshots/: no such directory in this repository');
 
   // Start from a clean output directory so a stale file can never leak in.
-  rmSync(OUTPUT_DIR, { recursive: true, force: true });
-  mkdirSync(OUTPUT_DIR, { recursive: true });
+  clearOutputDir(OUTPUT_DIR);
 
   copyTree(gameDir, join(OUTPUT_DIR, 'game'));
   copyTree(shotsDir, join(OUTPUT_DIR, 'screenshots'));
